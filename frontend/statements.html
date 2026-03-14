@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Statements</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Financial Statements</h2>
+        <button id="viewFinancialStatements">View Financial Statements</button>
+        <div id="statementsList"></div>
+        <button onclick="goToDashboard()">Back to Dashboard</button>
+    </div>
+
+    <script src="static/js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("DOM fully loaded and parsed");
+
+            document.getElementById('viewFinancialStatements').addEventListener('click', async () => {
+                console.log("View Financial Statements button clicked");
+
+                const userId = localStorage.getItem("user_id");
+                const statementType = prompt("Enter statement type (balance_sheet, cash_flow, transaction_record):");
+
+                const statement = await fetchFinancialStatements(userId, statementType);
+
+                if (statement) {
+                    const statementsList = document.getElementById('statementsList');
+                    statementsList.innerHTML = ''; // Clear existing list
+
+                    const div = document.createElement('div');
+                    div.innerHTML = `
+                        <h3>${statementType.replace('_', ' ').toUpperCase()}</h3>
+                        <pre>${JSON.stringify(statement, null, 2)}</pre>
+                    `;
+                    statementsList.appendChild(div);
+                } else {
+                    alert('Failed to fetch the specified financial statement. Please check your input.');
+                }
+            });
+        });
+
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

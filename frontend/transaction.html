@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Management</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Transaction Management</h2>
+        <form id="transactionForm">
+            <input type="text" id="transactionDescription" placeholder="Description" required>
+            <input type="number" id="transactionAmount" placeholder="Amount" required>
+            <select id="transactionType" required>
+                <option value="">Select Type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="investment">Investment</option>
+            </select>
+            <input type="text" id="transactionCategory" placeholder="Category" required> <!-- New Category Input -->
+            <button type="submit">Add Transaction</button>
+        </form>
+        <h3>Current Transactions</h3>
+        <div id="transactionList"></div> <!-- Ensure this div is present -->
+        <button onclick="goToDashboard()">Back to Dashboard</button>
+    </div>
+    <script src="static/js/scripts.js"></script>
+</body>
+</html>

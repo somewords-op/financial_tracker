@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Transactions</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <h1>Manage Transactions</h1>
+    <form id="transactionForm">
+        <input type="number" id="transaction_amount" placeholder="Amount" required>
+        <input type="text" id="description" placeholder="Description" required>
+        <select id="transaction_type">
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+            <option value="Investment">Investment</option>
+        </select>
+        <button type="submit">Create Transaction</button>
+    </form>
+    <div id="transactionList"></div>
+    <script src="static/js/script.js"></script>
+</body>
+</html>
